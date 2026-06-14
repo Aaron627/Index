@@ -1,0 +1,72 @@
+
+.container-all{
+    display:flex;
+}
+
+#siderbar{
+    width:250px;
+    height:100vh;
+    background-color:gray;
+    transition:1s;
+}
+
+#siderbar p{
+    color:white;
+    font-size:30px;
+    font-style:italic;
+    text-align:center;
+}
+
+#siderbar ul li a{
+    color:white;
+    font-size:20px;
+    padding:10px;
+    display:block;
+    text-decoration:none;
+}
+
+#siderbar ul li a:hover{
+    background-color:orange;
+    color:black;
+}
+
+#siderbar ul ul li a{
+    background-color:dimgray;
+    font-size:18px;
+    padding:8px;
+    display:block;
+    text-decoration:none;
+}
+
+#siderbar ul ul li a:hover{
+    background-color:lightgray;
+    color:black;
+}
+
+.icon{
+    float:right;
+    color:gray;
+}
+
+.collapse-btn{
+    position:relative;
+    top:0px;
+    left:220px;
+    width:30px;
+    height:30px;
+    background-color:gray;
+    border:none;
+}
+
+.collapse-btn:hover{
+    background-color:lightgray;
+}
+
+.container-right{
+    width:100%;
+    height:100vh;
+}
+
+#siderbar.active{
+    margin-left:-220px;
+}

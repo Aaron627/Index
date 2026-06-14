@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siderbar練習
+    </title>
+    <!--bootstrap5-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!--jQuery-->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- css -->
+     <link rel="stylesheet" href="layout.css">
+
+    <!-- js -->
+    <script src="layout.js"></script>
+
+
+
+    
+</head>
+<body>
+
+    <div class="container-all">
+        <div class="container-left">
+            <!--導覽列-->
+            <nav id="siderbar">
+                <!--按鈕-->
+                <button type="button" id="collapse" class="collapse-btn">
+                    <span class="bi bi-card-list"></span>
+                </button>
+
+                <!--標題-->
+                <p>MES</p>
+
+                <!--列表-->
+                <ul class="list-unstyled">
+                    <li>
+                        <a href="#">首頁Home<i class="bi bi-caret-right-fill icon"></i></a>
+                    </li>
+                    <li>
+                        <a href="#sublist" data-bs-toggle="collapse" id="dropdown">作業管理<i class="bi bi-caret-right-fill icon"></i></a>
+                        <!--子列表-->
+                        <ul id="sublist" class="collapse list-unstyled">
+                            <li><a href="#">&nbsp;&nbsp;子項目1<i class="bi bi-caret-right-fill icon"></i></a></li>
+                            <li><a href="#">&nbsp;&nbsp;子項目2<i class="bi bi-caret-right-fill icon"></i></a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container-right">
+            <div class="card">
+                <div class="card-header">
+                    <h5>API資訊</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row justify-conent-start">
+                        <div class="col col-md-3 col-12">
+                            <label></label>
+                            <button type="button" class="btn btn-primary" style="width:100%">
+                                <span class="bi bi-pencil">編輯</span>
+                            </button>
+                        </div>
+                        <div class="col col-md-3 col-12">
+                            <label></label>
+                            <button type="button" id="btnSave" class="btn btn-primary" style="width:100%">
+                                <span class="bi bi-save">發送</span>
+                            </button>
+                        </div>
+                        <div class="col col-md-6 col-12">
+                            <label>URL</label>
+                            <input type="text" id="url" class="form-control fieldFocus" value="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+<script>
+    $(document).ready(function(){
+        $(".fieldFocus").select();
+    })
+
+    $("#btnSave").click(function(){
+        alert("heelo");
+        $.ajax({
+            url:$("#url").val(),
+            type:"POST",
+            headers:{
+                TID:"DAE46DB7AB0544EE83828F281372E813",
+                FACTORYID:"A340",
+                SERVERTYPE:"TEST",
+                USERNAME:"",
+                PASSWORD:""
+            },
+            data:"test",
+            success:function(items,status){
+                alert(status);
+            },
+            error:function(items,status){
+                alert(status);
+            }
+        })
+    })
+</script>
